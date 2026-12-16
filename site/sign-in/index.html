@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-key="rooky-theme-v5">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in · Rooky</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/auth.css" />
+    <script>
+      // apply the saved theme before first paint
+      document.documentElement.dataset.theme = localStorage.getItem('rooky-theme-v5') || 'light'
+    </script>
+  </head>
+  <body class="auth" data-page="sign-in">
+    <div class="a-page">
+      <div class="a-column">
+        <div class="a-top">
+          <a class="a-logo" href="/" aria-label="Rooky home">
+            <svg class="rook" viewBox="0 0 103 144" aria-hidden="true"><use href="#rook" /></svg>
+            <span>Rooky</span>
+          </a>
+          <details class="a-lang">
+            <summary aria-label="Language: English">
+              EN
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </summary>
+            <ul>
+              <li aria-current="true">
+                English
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
+              </li>
+            </ul>
+          </details>
+        </div>
+        <main id="main" class="a-body">
+          <section data-step="start">
+            <h1>Sign in to your Rooky account</h1>
+            <p class="a-lead">Live analysis for every game you play.</p>
+            <form class="a-form" novalidate>
+              <div class="a-field">
+                <label for="email">Email Address</label>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required />
+              </div>
+              <p class="a-error" role="alert"></p>
+              <button type="submit" class="a-primary" data-label="Continue">Continue</button>
+            </form>
+            <hr class="a-divider" />
+            <div class="a-social">
+              <button type="button" class="a-secondary" data-provider="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z" /><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z" /><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.8-6z" /><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z" /></svg><span>Continue with Google</span></button>
+              <button type="button" class="a-secondary" data-provider="apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45z" /></svg><span>Continue with Apple</span></button>
+            </div>
+            <p class="a-switch">Don&apos;t have an account? <a href="/sign-up/">Sign up</a></p>
+          </section>
+          <section data-step="code" hidden>
+            <div class="a-stack">
+              <span class="a-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></svg>
+              </span>
+              <h1>Check your email</h1>
+              <p class="a-lead">We sent a 6-digit code to <strong data-email></strong>. Enter it here to sign in.</p>
+              <form class="a-code-form" novalidate>
+                <label class="a-code">
+                  <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" aria-label="6-digit code" />
+                  <span></span><span></span><span></span><span></span><span></span><span></span>
+                </label>
+                <p class="a-error" role="alert"></p>
+                <button type="submit" class="a-primary" data-label="Continue">Continue</button>
+              </form>
+              <button type="button" class="a-secondary" data-resend disabled data-wait>Resend code in 30s</button>
+              <p class="a-fine" role="status" data-status hidden></p>
+              <p class="a-fine">Not in your inbox? Check spam, or <button type="button" class="a-link" data-back>use a different email</button>.</p>
+            </div>
+          </section>
+          <section data-step="done" hidden>
+            <div class="a-stack">
+              <span class="a-icon" aria-hidden="true"><svg class="mascot" viewBox="0 0 103 144"><use href="#rook-body" /><use class="face" href="#face-happy" /></svg></span>
+              <h1 data-done-title>You're signed in</h1>
+              <p class="a-lead" data-done-lead>Go back to Rooky. You can close this tab.</p>
+              <a class="a-primary" href="rooky://open" data-open-app>Open Rooky</a>
+              <a class="a-secondary" data-dl href="https://github.com/dukemdiamond/rooky/releases/latest/download/Rooky-arm64.dmg">Download Rooky for Mac</a>
+            </div>
+          </section>
+        </main>
+      </div>
+      <aside class="a-demo" aria-label="Rooky grading the end of Nakamura vs Carlsen, answering why 34...Kg8 lost, then showing the game review."></aside>
+    </div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <!-- piece silhouettes for the board at the end (Cburnett) -->
+        <symbol id="gp-p" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m 22.5,9 c -2.21,0 -4,1.79 -4,4 0,0.89 0.29,1.71 0.78,2.38 C 17.33,16.5 16,18.59 16,21 c 0,2.03 0.94,3.84 2.41,5.03 C 15.41,27.09 11,31.58 11,39.5 H 34 C 34,31.58 29.59,27.09 26.59,26.03 28.06,24.84 29,23.03 29,21 29,18.59 27.67,16.5 25.72,15.38 26.21,14.71 26.5,13.89 26.5,13 c 0,-2.21 -1.79,-4 -4,-4 z"/></g></symbol>
+        <symbol id="gp-n" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18"/><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10"/><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z"/><path d="M 15 15.5 A 0.5 1.5 0 1 1  14,15.5 A 0.5 1.5 0 1 1  15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)"/><path d="M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z "/></g></symbol>
+        <symbol id="gp-b" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M 9,36 C 12.39,35.03 19.11,36.43 22.5,34 C 25.89,36.43 32.61,35.03 36,36 C 36,36 37.65,36.54 39,38 C 38.32,38.97 37.35,38.99 36,38.5 C 32.61,37.53 25.89,38.96 22.5,37.5 C 19.11,38.96 12.39,37.53 9,38.5 C 7.65,38.99 6.68,38.97 6,38 C 7.35,36.54 9,36 9,36 z"/><path d="M 15,32 C 17.5,34.5 27.5,34.5 30,32 C 30.5,30.5 30,30 30,30 C 30,27.5 27.5,26 27.5,26 C 33,24.5 33.5,14.5 22.5,10.5 C 11.5,14.5 12,24.5 17.5,26 C 17.5,26 15,27.5 15,30 C 15,30 14.5,30.5 15,32 z"/><path d="M 25 8 A 2.5 2.5 0 1 1  20,8 A 2.5 2.5 0 1 1  25 8 z"/><path d="M 17.5,26 L 27.5,26 M 15,30 L 30,30 M 22.5,15.5 L 22.5,20.5 M 20,18 L 25,18"/></g></symbol>
+        <symbol id="gp-r" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M 9,39 L 36,39 L 36,36 L 9,36 L 9,39 z "/><path d="M 12.5,32 L 14,29.5 L 31,29.5 L 32.5,32 L 12.5,32 z "/><path d="M 12,36 L 12,32 L 33,32 L 33,36 L 12,36 z "/><path d="M 14,29.5 L 14,16.5 L 31,16.5 L 31,29.5 L 14,29.5 z "/><path d="M 14,16.5 L 11,14 L 34,14 L 31,16.5 L 14,16.5 z "/><path d="M 11,14 L 11,9 L 15,9 L 15,11 L 20,11 L 20,9 L 25,9 L 25,11 L 30,11 L 30,9 L 34,9 L 34,14 L 11,14 z "/><path d="M 12,35.5 L 33,35.5 L 33,35.5"/><path d="M 13,31.5 L 32,31.5"/><path d="M 14,29.5 L 31,29.5"/><path d="M 14,16.5 L 31,16.5"/><path d="M 11,14 L 34,14"/></g></symbol>
+        <symbol id="gp-q" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M 9,26 C 17.5,24.5 30,24.5 36,26 L 38.5,13.5 L 31,25 L 30.7,10.9 L 25.5,24.5 L 22.5,10 L 19.5,24.5 L 14.3,10.9 L 14,25 L 6.5,13.5 L 9,26 z"/><path d="m 9,26 c 0,2 1.5,2 2.5,4 1,1.5 1,1 0.5,3.5 -1.5,1 -1,2.5 -1,2.5 -1.5,1.5 0,2.5 0,2.5 6.5,1 16.5,1 23,0 0,0 1.5,-1 0,-2.5 0,0 0.5,-1.5 -1,-2.5 -0.5,-2.5 -0.5,-2 0.5,-3.5 1,-2 2.5,-2 2.5,-4 -8.5,-1.5 -18.5,-1.5 -27,0 z"/><path d="M 11.5,30 C 15,29 30,29 33.5,30"/><path d="m 12,33.5 c 6,-1 15,-1 21,0"/><circle cx="6" cy="12" r="2"/><circle cx="14" cy="9" r="2"/><circle cx="22.5" cy="8" r="2"/><circle cx="31" cy="9" r="2"/><circle cx="39" cy="12" r="2"/><path d="M 11,38.5 A 35,35 1 0 0 34,38.5"/><path d="M 11,29 A 35,35 1 0 1 34,29"/><path d="M 12.5,31.5 L 32.5,31.5"/><path d="M 11.5,34.5 A 35,35 1 0 0 33.5,34.5"/><path d="M 10.5,37.5 A 35,35 1 0 0 34.5,37.5"/></g></symbol>
+        <symbol id="gp-k" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M 22.5,11.63 L 22.5,6"/><path d="M 22.5,25 C 22.5,25 27,17.5 25.5,14.5 C 25.5,14.5 24.5,12 22.5,12 C 20.5,12 19.5,14.5 19.5,14.5 C 18,17.5 22.5,25 22.5,25"/><path d="M 12.5,37 C 18,40.5 27,40.5 32.5,37 L 32.5,30 C 32.5,30 41.5,25.5 38.5,19.5 C 34.5,13 25,16 22.5,23.5 L 22.5,27 L 22.5,23.5 C 20,16 10.5,13 6.5,19.5 C 3.5,25.5 12.5,30 12.5,30 L 12.5,37"/><path d="M 20,8 L 25,8"/><path d="M 32,29.5 C 32,29.5 40.5,25.5 38.03,19.85 C 34.15,14 25,18 22.5,24.5 L 22.5,26.6 L 22.5,24.5 C 20,18 10.85,14 6.97,19.85 C 4.5,25.5 13,29.5 13,29.5"/><path d="M 12.5,30 C 18,27 27,27 32.5,30 M 12.5,33.5 C 18,30.5 27,30.5 32.5,33.5 M 12.5,37 C 18,34 27,34 32.5,37"/></g></symbol>
+        <mask id="rook-face" maskUnits="userSpaceOnUse" x="-4" y="0" width="111" height="144">
+          <rect x="-4" y="0" width="111" height="144" fill="#fff" />
+          <g fill="#000" stroke="#000">
+            <circle cx="34.3" cy="74.9" r="6" />
+            <circle cx="68.8" cy="74.9" r="6" />
+            <path d="M44.3 83.3Q51.6 88.6 59 83.3" fill="none" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </mask>
+        <!-- the app's bar and menu bar rook: one color, face cut out -->
+        <symbol id="rook-cut" viewBox="0 0 103 144">
+          <g fill="currentColor" mask="url(#rook-face)">
+            <path d="M12.5 0H21.5A5.5 5.5 0 0 1 27 5.5V14.5A4.5 4.5 0 0 0 31.5 19H37A4.5 4.5 0 0 0 41.5 14.5V5.5A5.5 5.5 0 0 1 47 0H56A5.5 5.5 0 0 1 61.5 5.5V14.5A4.5 4.5 0 0 0 66 19H71.5A4.5 4.5 0 0 0 76 14.5V5.5A5.5 5.5 0 0 1 81.5 0H90.5A5.5 5.5 0 0 1 96 5.5V33A5.5 5.5 0 0 1 90.5 38.5H12.5A5.5 5.5 0 0 1 7 33V5.5A5.5 5.5 0 0 1 12.5 0Z" />
+            <path d="M22.4 49.5H80.6L89.2 109.5H13.8Z" stroke="currentColor" stroke-width="8" stroke-linejoin="round" />
+            <rect x="0" y="120" width="103" height="24" rx="6" />
+          </g>
+        </symbol>
+        <!-- the mascot: a body, and faces that swap in on top -->
+        <symbol id="rook-body" viewBox="0 0 103 144">
+          <path fill="currentColor" d="M12.5 0H21.5A5.5 5.5 0 0 1 27 5.5V14.5A4.5 4.5 0 0 0 31.5 19H37A4.5 4.5 0 0 0 41.5 14.5V5.5A5.5 5.5 0 0 1 47 0H56A5.5 5.5 0 0 1 61.5 5.5V14.5A4.5 4.5 0 0 0 66 19H71.5A4.5 4.5 0 0 0 76 14.5V5.5A5.5 5.5 0 0 1 81.5 0H90.5A5.5 5.5 0 0 1 96 5.5V33A5.5 5.5 0 0 1 90.5 38.5H12.5A5.5 5.5 0 0 1 7 33V5.5A5.5 5.5 0 0 1 12.5 0Z" />
+          <path fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round" d="M22.4 49.5H80.6L89.2 109.5H13.8Z" />
+          <rect fill="currentColor" x="0" y="120" width="103" height="24" rx="6" />
+        </symbol>
+        <symbol id="face-idle" viewBox="0 0 103 144">
+          <g class="eyes" fill="var(--rook-face)"><circle cx="34.3" cy="74.9" r="4.2" /><circle cx="68.8" cy="74.9" r="4.2" /></g>
+          <path fill="none" stroke="var(--rook-face)" stroke-width="3" stroke-linecap="round" d="M44.3 83.3Q51.6 88.6 59 83.3" />
+        </symbol>
+        <symbol id="face-happy" viewBox="0 0 103 144">
+          <path fill="none" stroke="var(--rook-face)" stroke-width="3.2" stroke-linecap="round" d="M29.6 77Q34.3 70.6 39 77M64.1 77Q68.8 70.6 73.5 77" />
+          <path fill="var(--rook-face)" d="M43.6 82.6Q51.6 84.6 59.6 82.6Q58.4 91.6 51.6 91.6Q44.8 91.6 43.6 82.6Z" />
+        </symbol>
+        <symbol id="face-wink" viewBox="0 0 103 144">
+          <circle fill="var(--rook-face)" cx="34.3" cy="74.9" r="4.2" />
+          <path fill="none" stroke="var(--rook-face)" stroke-width="3.2" stroke-linecap="round" d="M63.8 76.2Q68.8 71.4 73.8 76.2M43.6 83Q51.6 90 59.6 83" />
+        </symbol>
+        <symbol id="face-worry" viewBox="0 0 103 144">
+          <g fill="var(--rook-face)"><circle cx="34.3" cy="76" r="4.2" /><circle cx="68.8" cy="76" r="4.2" /></g>
+          <path fill="none" stroke="var(--rook-face)" stroke-width="2.8" stroke-linecap="round" d="M28.6 68.4L39.2 65.6M64 65.6L74.6 68.4M44.6 87.4Q48.1 84.4 51.6 87Q55.1 89.6 58.6 86.6" />
+        </symbol>
+        <symbol id="face-shock" viewBox="0 0 103 144">
+          <g fill="var(--rook-face)"><circle cx="34.3" cy="74" r="5.6" /><circle cx="68.8" cy="74" r="5.6" /><ellipse cx="51.6" cy="88.8" rx="3.8" ry="4.8" /></g>
+        </symbol>
+        <symbol id="face-sleep" viewBox="0 0 103 144">
+          <path fill="none" stroke="var(--rook-face)" stroke-width="3" stroke-linecap="round" d="M29.6 75.6Q34.3 79.8 39 75.6M64.1 75.6Q68.8 79.8 73.5 75.6" />
+          <circle fill="var(--rook-face)" cx="51.6" cy="87" r="2.6" />
+        </symbol>
+        <symbol id="rook" viewBox="0 0 103 144">
+          <path fill="currentColor" d="M12.5 0H21.5A5.5 5.5 0 0 1 27 5.5V14.5A4.5 4.5 0 0 0 31.5 19H37A4.5 4.5 0 0 0 41.5 14.5V5.5A5.5 5.5 0 0 1 47 0H56A5.5 5.5 0 0 1 61.5 5.5V14.5A4.5 4.5 0 0 0 66 19H71.5A4.5 4.5 0 0 0 76 14.5V5.5A5.5 5.5 0 0 1 81.5 0H90.5A5.5 5.5 0 0 1 96 5.5V33A5.5 5.5 0 0 1 90.5 38.5H12.5A5.5 5.5 0 0 1 7 33V5.5A5.5 5.5 0 0 1 12.5 0Z" />
+          <path fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round" d="M22.4 49.5H80.6L89.2 109.5H13.8Z" />
+          <rect fill="currentColor" x="0" y="120" width="103" height="24" rx="6" />
+          <circle fill="var(--rook-face)" cx="34.3" cy="74.9" r="4.2" />
+          <circle fill="var(--rook-face)" cx="68.8" cy="74.9" r="4.2" />
+          <path fill="none" stroke="var(--rook-face)" stroke-width="3" stroke-linecap="round" d="M44.3 83.3Q51.6 88.6 59 83.3" />
+        </symbol>
+      </defs>
+    </svg>
+
+
+    <script type="module" src="/js/auth.js"></script>
+  </body>
+</html>
