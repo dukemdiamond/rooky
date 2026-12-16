@@ -1078,3 +1078,52 @@
   width: auto;
   margin: 0;
 }
+
+/* the theme switch, next to the EN pill and shaped like it */
+.a-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.a-tools .theme {
+  margin: 0;
+  height: 34px;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--a-soft);
+}
+
+.a-tools .theme button {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--a-muted);
+}
+
+.a-tools .theme button[aria-checked='true'] {
+  background: var(--card-2);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(14 23 38 / 12%);
+}
+
+.a-tools .theme button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+[data-theme='dark'] .a-tools .theme button[aria-checked='true'] {
+  background: color-mix(in srgb, var(--ink) 16%, var(--bg));
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] .a-tools .theme button[aria-checked='true'] {
+    background: color-mix(in srgb, var(--ink) 16%, var(--bg));
+  }
+}
+
+/* the home page hides its switch on narrow screens to make room in the nav; here there's room */
+.a-tools .theme {
+  display: inline-flex;
+}

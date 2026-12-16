@@ -2,7 +2,7 @@
    The calls in `api` are placeholders until the auth Worker exists (docs/AUTH.md). They wait a
    moment and succeed, except the code 000000, which is refused so the error state can be seen. */
 
-import { $, $$, wait } from './kit.js'
+import { $, $$, wait, startTheme } from './kit.js'
 import { startDemo } from './auth-demo.js'
 
 const api = {
@@ -23,6 +23,8 @@ const api = {
 const page = document.body.dataset.page // 'sign-in' or 'sign-up'
 const fromApp = new URLSearchParams(location.search).get('from') === 'app'
 const RESEND_WAIT = 30
+
+startTheme()
 
 const sections = Object.fromEntries($$('[data-step]').map((el) => [el.dataset.step, el]))
 function go(name) {

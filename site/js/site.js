@@ -1,17 +1,10 @@
 import { GAME } from './game.js'
 import { startSand } from './sand.js'
 import { startEndgame } from './endgame.js'
-import { $, $$, reduceMotion, wait, GRADES, LABEL, COLOR, BAD, SHOW_BETTER, badge, winWhite, fmt, placement, sqIndex, pieceSrc, place, fileDist, makeBoard, whileVisible, FACE_FOR, mascot, settle } from './kit.js'
+import { $, $$, reduceMotion, wait, startTheme, GRADES, LABEL, COLOR, BAD, SHOW_BETTER, badge, winWhite, fmt, placement, sqIndex, pieceSrc, place, fileDist, makeBoard, whileVisible, FACE_FOR, mascot, settle } from './kit.js'
 
 /* ---- theme ---- */
-const themeKey = document.documentElement.dataset.themeKey || 'rooky-theme'
-function setTheme(t) {
-  document.documentElement.dataset.theme = t
-  localStorage.setItem(themeKey, t)
-  for (const b of $$('[data-set-theme]')) b.setAttribute('aria-checked', String(b.dataset.setTheme === t))
-}
-for (const b of $$('[data-set-theme]')) b.addEventListener('click', () => setTheme(b.dataset.setTheme))
-setTheme(document.documentElement.dataset.theme || 'system')
+startTheme()
 
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w'
 const moves = GAME.moves

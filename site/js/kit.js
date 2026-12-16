@@ -1,9 +1,21 @@
-/* Shared by the home page and the sign-in pages: grades, the board, the rook mascot. */
+/* Shared by the home page and the sign-in pages: the theme switch, grades, the board, the rook mascot. */
 
 export const $ = (s, el = document) => el.querySelector(s)
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)]
 export const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+
+/* ---- theme: system, light or dark, saved under the page's data-theme-key ---- */
+export function startTheme() {
+  const key = document.documentElement.dataset.themeKey || 'rooky-theme'
+  const set = (t) => {
+    document.documentElement.dataset.theme = t
+    localStorage.setItem(key, t)
+    for (const b of $$('[data-set-theme]')) b.setAttribute('aria-checked', String(b.dataset.setTheme === t))
+  }
+  for (const b of $$('[data-set-theme]')) b.addEventListener('click', () => set(b.dataset.setTheme))
+  set(document.documentElement.dataset.theme || 'system')
+}
 
 /* ---- chess helpers ---- */
 export const GRADES = [
