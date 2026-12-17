@@ -1,5 +1,6 @@
-/* Sign-in and sign-up. The left pane copies Cluely's account page (544px wide, a 384px column,
-   Google and Apple first, then email), in Rooky's colors and font. The right pane shows Rooky at work.
+/* Sign-in and sign-up. The page is laid out like Vesta's sign-in page (a 448px column on the left,
+   the logo and toggles in a row on top); the form inside follows Cluely's (Google and Apple first,
+   then an email and Continue). The rounded panel on the right shows Rooky at work.
    Loaded after site.css, which brings the font, the theme colors and the grade badges. */
 
 .auth {
@@ -16,10 +17,9 @@
   --a-input: var(--card-2);
   --a-error: #b4362b;
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(480px, 544px) 1fr;
   min-height: 100vh;
   min-height: 100svh;
+  overflow: hidden;
   background: var(--bg);
 }
 
@@ -37,42 +37,41 @@
   }
 }
 
-/* ---- the left pane ---- */
-.a-left {
-  position: relative;
-  isolation: isolate;
-  background: var(--bg); /* the grain below blends with this */
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 96px 40px 112px;
-}
-
 /* the page grain, as on the home page */
-.a-left::before {
+.a-page::before {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
   pointer-events: none;
   opacity: var(--grain);
   mix-blend-mode: var(--grain-blend);
   background-image: var(--noise);
 }
 
+/* ---- the left column ---- */
+.a-left {
+  position: relative;
+  z-index: 1;
+  width: min(448px, calc(100% - 48px));
+  margin-left: clamp(24px, 9.45vw, 136px);
+  padding: 48px 0 64px;
+}
+
+.a-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 34px;
+}
+
 .a-tools {
-  position: absolute;
-  top: 20px;
-  right: 20px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .a-col {
-  width: 100%;
-  max-width: 384px;
+  margin-top: clamp(56px, 13vh, 118px);
 }
 
 /* site.css centers every main > section on the home page; the steps here fill the column */
@@ -84,54 +83,49 @@
 .a-step {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 36px;
+  gap: 32px;
 }
 
 .a-intro {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  text-align: center;
+  align-items: flex-start;
+  gap: 20px;
 }
 
 .a-logo {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   text-decoration: none;
-  font: 600 23px/1 var(--head);
-  letter-spacing: -0.03em;
+  font: 600 27px/1 var(--head);
+  letter-spacing: -0.04em;
   color: var(--ink);
 }
 
 .a-logo .rook {
-  width: 17px;
-  height: 23px;
+  width: 21px;
+  height: 29px;
 }
 
 .a-titles {
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 
 .a-col h1 {
   max-width: none;
   margin: 0;
-  font: 500 36px/1.1 var(--head);
-  letter-spacing: -0.035em;
-  text-wrap: balance;
+  font: 600 30px/1.12 var(--head);
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
 .a-sub {
   margin: 0;
-  font-size: 15px;
-  line-height: 1.45;
-  letter-spacing: -0.005em;
+  font-size: 14px;
+  line-height: 1.5;
   color: var(--a-muted);
-  text-wrap: balance;
 }
 
 .a-sub a,
@@ -314,7 +308,6 @@
 
 .a-links {
   display: flex;
-  justify-content: center;
   gap: 6px;
   margin: 0;
   font-size: 13px;
@@ -343,20 +336,14 @@
   margin: 0;
   font-size: 13px;
   color: var(--a-muted);
-  text-align: center;
 }
 
-/* the line at the bottom of the pane */
+/* the line under the form */
 .a-terms {
-  position: absolute;
-  left: 40px;
-  right: 40px;
-  bottom: 48px;
-  margin: 0;
+  margin: 24px 0 0;
   font-size: 12px;
   line-height: 18px;
   color: var(--a-faint);
-  text-align: center;
 }
 
 .a-terms a {
@@ -560,24 +547,13 @@
   height: 14px;
 }
 
-@media (max-width: 1080px) {
-  .a-page {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   .a-left {
-    justify-content: flex-start;
-    padding: 96px 20px 120px;
+    margin: 0 auto;
+    padding-top: 32px;
   }
-  .a-col h1 {
-    font-size: 28px;
-  }
-  .a-terms {
-    left: 20px;
-    right: 20px;
-    bottom: 32px;
+  .a-col {
+    margin-top: 72px;
   }
 }
 
@@ -587,12 +563,18 @@
    Everything inside .a-stage is sized in cqw, 1% of the stage's width.
    --------------------------------------------------------------------------------------------- */
 
-/* the right pane runs edge to edge, as on Cluely's page */
+/* a rounded panel, inset from the page's edges */
 .a-demo {
-  position: relative;
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  bottom: 14px;
+  left: calc(clamp(24px, 9.45vw, 136px) + 448px + clamp(48px, 6vw, 112px));
   display: grid;
   place-items: center;
   overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
   color: #f2f2f4;
   background:
     radial-gradient(60% 50% at 18% 100%, rgba(44, 102, 170, 0.85), transparent 65%),
