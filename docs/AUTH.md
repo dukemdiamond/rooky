@@ -2,6 +2,13 @@
 
 Status: plan. The sign-in pages exist (`site/sign-in/`, `site/sign-up/`) with placeholder calls in `site/js/auth.js`. Nothing below is built yet.
 
+## Decided (2026-12-17)
+
+- **An account is required to use the app at all.** After installing, the app shows a sign-in screen. People already on v0.1.0 sign in once after updating, and the games on their Mac are uploaded.
+- **Apple Developer Program now.** It enables Sign in with Apple and lets us notarize the Mac app. Notarizing ends the "can't be checked" warning, and the stable signature stops macOS from dropping the screen recording permission on every update.
+- **Free accounts sync everything.** Paid is about Ask (unlimited) and later features, not storage.
+- **Privacy Policy and Terms:** drafts at `site/privacy/` and `site/terms/`, waiting for review. Placeholders are marked.
+
 ## What we're building
 
 - A Rooky account, made with Google, Apple, or an email address and a 6-digit code. No passwords.
@@ -106,11 +113,12 @@ The App Store requires in-app account deletion for any app that lets you create 
 
 1. **`rooky-api` Worker** at `api.rookychess.com`: Neon and Hyperdrive, Better Auth with email codes (Resend) and Google, sessions, signing keys. The sign-in pages call it for real.
 2. **App sign-in:**
+   - a sign-in screen on first launch, which the app can't get past without an account;
    - the `rooky://` link type, PKCE, tokens in the Keychain;
    - an account section in Settings;
    - the AI Worker accepts account tokens, with the 20-a-day quota per account.
 3. **Sync v1:** games with compact reviews, chats, settings, modes, linked accounts. Upload what's already on the Mac.
-4. **Apple sign-in**, once there's an Apple Developer account.
+4. **Apple:** Sign in with Apple, plus Developer ID signing and notarization in the release workflow.
 5. **Billing:** Stripe, the paid plan, the account page's billing section.
 6. **Later:** a web view of your games at rookychess.com, then phones, on the same API.
 
@@ -119,4 +127,5 @@ The App Store requires in-app account deletion for any app that lets you create 
 - A Neon project (free plan to start) and a Hyperdrive config in Cloudflare.
 - A Resend account, with SPF and DKIM records for rookychess.com in Cloudflare DNS.
 - A Google Cloud OAuth client. Its consent screen needs a privacy policy URL and terms URL.
-- Terms of Service and Privacy Policy pages (the sign-in pages already link to /terms/ and /privacy/).
+- The Privacy Policy and Terms drafts reviewed and filled in: operator name, contact email, governing law, refund policy.
+- Apple Developer Program enrollment. Approval can take a few days, so it can start now.
