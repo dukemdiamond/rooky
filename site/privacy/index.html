@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-key="rooky-theme-v5">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy · Rooky</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/legal.css" />
+    <script>
+      // apply the saved theme before first paint
+      document.documentElement.dataset.theme = localStorage.getItem('rooky-theme-v5') || 'light'
+    </script>
+  </head>
+  <body class="legal">
+    <div class="l-page">
+      <main class="l-col">
+        <div class="l-top">
+          <a class="l-logo" href="/" aria-label="Rooky home">
+            <svg class="rook" viewBox="0 0 103 144" aria-hidden="true"><use href="#rook" /></svg>
+            <span>Rooky</span>
+          </a>
+          <nav aria-label="Legal">
+            <a href="/privacy/" aria-current="page">Privacy</a>
+            <a href="/terms/">Terms</a>
+          </nav>
+        </div>
+        <p class="l-draft"><strong>Draft for review.</strong> Not in effect yet. Highlighted parts need filling in.</p>
+        <h1>Privacy Policy</h1>
+        <p class="l-date">Last updated <mark>[date it goes live]</mark></p>
+
+        <p>Rooky is a chess app for Mac and Windows that grades your moves while you play and saves your games for review. This page explains what Rooky collects, where it goes and what you can do about it. Rooky is run by <mark>[operator name]</mark> ("we"). You can reach us at <mark>[contact email]</mark>.</p>
+
+        <h2>What stays on your computer</h2>
+        <p>Rooky reads the chessboard from your screen to follow your games. <strong>The screen images never leave your computer.</strong> Rooky finds the board and pieces locally and keeps only the moves. Stockfish, the chess engine that grades your moves, also runs on your computer. The full engine analysis of each move stays there as well.</p>
+
+        <h2>What we collect</h2>
+        <ul>
+          <li><strong>Your account:</strong> your email address. If you sign in with Google or Apple, also the name and profile picture they share. Apple can give us a private relay address instead of your real email.</li>
+          <li><strong>Sign-in records:</strong> the devices you're signed in on, when you signed in, and the IP address used. We use these to keep your account secure and to let you sign out of other devices.</li>
+          <li><strong>Your chess data:</strong> the games Rooky saves (moves, players' usernames and ratings as the site shows them, result, time control, opening), Rooky's review of each game (grades, evaluations, best moves and short reasons), your conversations with Ask, your settings and modes, and the chess.com and Lichess usernames you link. We store these so they're on every device you sign in on.</li>
+          <li><strong>Usage counts:</strong> how many Ask questions you've asked today, and IP addresses for rate limits. These enforce the free plan's limit and stop abuse.</li>
+          <li><strong>Billing, if you pay:</strong> your plan, its status and renewal date, and a customer ID from Stripe. Stripe handles your card. We never see or store card numbers.</li>
+        </ul>
+        <p>We don't use ad trackers, we don't sell your data, and we don't use your data to train AI models.</p>
+
+        <h2>Ask</h2>
+        <p>When you ask Rooky a question, we send the position, the moves so far, the engine's lines and your question to our server. The server passes them to the company that hosts the AI model, currently DeepInfra, which writes the answer. No player names are included. Please don't put personal information in your questions.</p>
+
+        <h2>chess.com and Lichess</h2>
+        <p>If you link a chess.com or Lichess username, Rooky downloads that account's public games and ratings through the site's public API. You never give Rooky a password for those sites.</p>
+
+        <h2>Who processes your data for us</h2>
+        <ul>
+          <li><strong>Cloudflare:</strong> runs our servers and the website's DNS.</li>
+          <li><strong>Neon:</strong> hosts the database that holds accounts and synced games.</li>
+          <li><strong>Vercel:</strong> hosts rookychess.com.</li>
+          <li><strong>Resend:</strong> sends sign-in codes by email.</li>
+          <li><strong>Google and Apple:</strong> handle sign-in if you choose them.</li>
+          <li><strong>Stripe:</strong> handles payments.</li>
+          <li><strong>DeepInfra:</strong> runs the AI model behind Ask.</li>
+        </ul>
+        <p>Each one gets only what it needs to do its part.</p>
+
+        <h2>How long we keep it</h2>
+        <p>We keep your account and chess data until you delete them. When you delete your account, we remove your data from our database within 30 days. Copies in backups expire within a further 30 days. Usage counts and rate-limit records expire on their own within a few days.</p>
+
+        <h2>Your choices</h2>
+        <ul>
+          <li><strong>See and download your data:</strong> from your account page, as a JSON file plus your games as PGN.</li>
+          <li><strong>Delete a game:</strong> in the app. The deletion reaches your other devices and our copy.</li>
+          <li><strong>Delete your account:</strong> from your account page, or by emailing us.</li>
+          <li><strong>Fix your details:</strong> from your account page, or by emailing us.</li>
+        </ul>
+        <p>Depending on where you live, you may have more rights under laws like the GDPR or CCPA. Email us and we'll handle your request.</p>
+
+        <h2>Children</h2>
+        <p>Rooky isn't for children under 13, and we don't knowingly collect data from them. If you think a child under 13 has made an account, email us and we'll delete it.</p>
+
+        <h2>Security</h2>
+        <p>Connections to our servers are encrypted. Sign-in uses one-time codes or Google and Apple, so there's no password of yours to steal. The app keeps its sign-in in your computer's keychain.</p>
+
+        <h2>Changes</h2>
+        <p>If we change this policy, we'll update the date at the top. If the change is significant, we'll tell you in the app or by email before it takes effect.</p>
+      </main>
+    </div>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <!-- piece silhouettes for the board at the end (Cburnett) -->
+        <symbol id="gp-p" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m 22.5,9 c -2.21,0 -4,1.79 -4,4 0,0.89 0.29,1.71 0.78,2.38 C 17.33,16.5 16,18.59 16,21 c 0,2.03 0.94,3.84 2.41,5.03 C 15.41,27.09 11,31.58 11,39.5 H 34 C 34,31.58 29.59,27.09 26.59,26.03 28.06,24.84 29,23.03 29,21 29,18.59 27.67,16.5 25.72,15.38 26.21,14.71 26.5,13.89 26.5,13 c 0,-2.21 -1.79,-4 -4,-4 z"/></g></symbol>
+        <symbol id="gp-n" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M 22,10 C 32.5,11 38.5,18 38,39 L 15,39 C 15,30 25,32.5 23,18"/><path d="M 24,18 C 24.38,20.91 18.45,25.37 16,27 C 13,29 13.18,31.34 11,31 C 9.958,30.06 12.41,27.96 11,28 C 10,28 11.19,29.23 10,30 C 9,30 5.997,31 6,26 C 6,24 12,14 12,14 C 12,14 13.89,12.1 14,10.5 C 13.27,9.506 13.5,8.5 13.5,7.5 C 14.5,6.5 16.5,10 16.5,10 L 18.5,10 C 18.5,10 19.28,8.008 21,7 C 22,7 22,10 22,10"/><path d="M 9.5 25.5 A 0.5 0.5 0 1 1 8.5,25.5 A 0.5 0.5 0 1 1 9.5 25.5 z"/><path d="M 15 15.5 A 0.5 1.5 0 1 1  14,15.5 A 0.5 1.5 0 1 1  15 15.5 z" transform="matrix(0.866,0.5,-0.5,0.866,9.693,-5.173)"/><path d="M 24.55,10.4 L 24.1,11.85 L 24.6,12 C 27.75,13 30.25,14.49 32.5,18.75 C 34.75,23.01 35.75,29.06 35.25,39 L 35.2,39.5 L 37.45,39.5 L 37.5,39 C 38,28.94 36.62,22.15 34.25,17.66 C 31.88,13.17 28.46,11.02 25.06,10.5 L 24.55,10.4 z "/></g></symbol>
+        <symbol id="gp-b" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M 9,36 C 12.39,35.03 19.11,36.43 22.5,34 C 25.89,36.43 32.61,35.03 36,36 C 36,36 37.65,36.54 39,38 C 38.32,38.97 37.35,38.99 36,38.5 C 32.61,37.53 25.89,38.96 22.5,37.5 C 19.11,38.96 12.39,37.53 9,38.5 C 7.65,38.99 6.68,38.97 6,38 C 7.35,36.54 9,36 9,36 z"/><path d="M 15,32 C 17.5,34.5 27.5,34.5 30,32 C 30.5,30.5 30,30 30,30 C 30,27.5 27.5,26 27.5,26 C 33,24.5 33.5,14.5 22.5,10.5 C 11.5,14.5 12,24.5 17.5,26 C 17.5,26 15,27.5 15,30 C 15,30 14.5,30.5 15,32 z"/><path d="M 25 8 A 2.5 2.5 0 1 1  20,8 A 2.5 2.5 0 1 1  25 8 z"/><path d="M 17.5,26 L 27.5,26 M 15,30 L 30,30 M 22.5,15.5 L 22.5,20.5 M 20,18 L 25,18"/></g></symbol>
+        <symbol id="gp-r" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M 9,39 L 36,39 L 36,36 L 9,36 L 9,39 z "/><path d="M 12.5,32 L 14,29.5 L 31,29.5 L 32.5,32 L 12.5,32 z "/><path d="M 12,36 L 12,32 L 33,32 L 33,36 L 12,36 z "/><path d="M 14,29.5 L 14,16.5 L 31,16.5 L 31,29.5 L 14,29.5 z "/><path d="M 14,16.5 L 11,14 L 34,14 L 31,16.5 L 14,16.5 z "/><path d="M 11,14 L 11,9 L 15,9 L 15,11 L 20,11 L 20,9 L 25,9 L 25,11 L 30,11 L 30,9 L 34,9 L 34,14 L 11,14 z "/><path d="M 12,35.5 L 33,35.5 L 33,35.5"/><path d="M 13,31.5 L 32,31.5"/><path d="M 14,29.5 L 31,29.5"/><path d="M 14,16.5 L 31,16.5"/><path d="M 11,14 L 34,14"/></g></symbol>
+        <symbol id="gp-q" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M 9,26 C 17.5,24.5 30,24.5 36,26 L 38.5,13.5 L 31,25 L 30.7,10.9 L 25.5,24.5 L 22.5,10 L 19.5,24.5 L 14.3,10.9 L 14,25 L 6.5,13.5 L 9,26 z"/><path d="m 9,26 c 0,2 1.5,2 2.5,4 1,1.5 1,1 0.5,3.5 -1.5,1 -1,2.5 -1,2.5 -1.5,1.5 0,2.5 0,2.5 6.5,1 16.5,1 23,0 0,0 1.5,-1 0,-2.5 0,0 0.5,-1.5 -1,-2.5 -0.5,-2.5 -0.5,-2 0.5,-3.5 1,-2 2.5,-2 2.5,-4 -8.5,-1.5 -18.5,-1.5 -27,0 z"/><path d="M 11.5,30 C 15,29 30,29 33.5,30"/><path d="m 12,33.5 c 6,-1 15,-1 21,0"/><circle cx="6" cy="12" r="2"/><circle cx="14" cy="9" r="2"/><circle cx="22.5" cy="8" r="2"/><circle cx="31" cy="9" r="2"/><circle cx="39" cy="12" r="2"/><path d="M 11,38.5 A 35,35 1 0 0 34,38.5"/><path d="M 11,29 A 35,35 1 0 1 34,29"/><path d="M 12.5,31.5 L 32.5,31.5"/><path d="M 11.5,34.5 A 35,35 1 0 0 33.5,34.5"/><path d="M 10.5,37.5 A 35,35 1 0 0 34.5,37.5"/></g></symbol>
+        <symbol id="gp-k" viewBox="0 0 45 45"><g fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M 22.5,11.63 L 22.5,6"/><path d="M 22.5,25 C 22.5,25 27,17.5 25.5,14.5 C 25.5,14.5 24.5,12 22.5,12 C 20.5,12 19.5,14.5 19.5,14.5 C 18,17.5 22.5,25 22.5,25"/><path d="M 12.5,37 C 18,40.5 27,40.5 32.5,37 L 32.5,30 C 32.5,30 41.5,25.5 38.5,19.5 C 34.5,13 25,16 22.5,23.5 L 22.5,27 L 22.5,23.5 C 20,16 10.5,13 6.5,19.5 C 3.5,25.5 12.5,30 12.5,30 L 12.5,37"/><path d="M 20,8 L 25,8"/><path d="M 32,29.5 C 32,29.5 40.5,25.5 38.03,19.85 C 34.15,14 25,18 22.5,24.5 L 22.5,26.6 L 22.5,24.5 C 20,18 10.85,14 6.97,19.85 C 4.5,25.5 13,29.5 13,29.5"/><path d="M 12.5,30 C 18,27 27,27 32.5,30 M 12.5,33.5 C 18,30.5 27,30.5 32.5,33.5 M 12.5,37 C 18,34 27,34 32.5,37"/></g></symbol>
+        <mask id="rook-face" maskUnits="userSpaceOnUse" x="-4" y="0" width="111" height="144">
+          <rect x="-4" y="0" width="111" height="144" fill="#fff" />
+          <g fill="#000" stroke="#000">
+            <circle cx="34.3" cy="74.9" r="6" />
+            <circle cx="68.8" cy="74.9" r="6" />
+            <path d="M44.3 83.3Q51.6 88.6 59 83.3" fill="none" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </mask>
+        <!-- the app's bar and menu bar rook: one color, face cut out -->
+        <symbol id="rook-cut" viewBox="0 0 103 144">
+          <g fill="currentColor" mask="url(#rook-face)">
+            <path d="M12.5 0H21.5A5.5 5.5 0 0 1 27 5.5V14.5A4.5 4.5 0 0 0 31.5 19H37A4.5 4.5 0 0 0 41.5 14.5V5.5A5.5 5.5 0 0 1 47 0H56A5.5 5.5 0 0 1 61.5 5.5V14.5A4.5 4.5 0 0 0 66 19H71.5A4.5 4.5 0 0 0 76 14.5V5.5A5.5 5.5 0 0 1 81.5 0H90.5A5.5 5.5 0 0 1 96 5.5V33A5.5 5.5 0 0 1 90.5 38.5H12.5A5.5 5.5 0 0 1 7 33V5.5A5.5 5.5 0 0 1 12.5 0Z" />
+            <path d="M22.4 49.5H80.6L89.2 109.5H13.8Z" stroke="currentColor" stroke-width="8" stroke-linejoin="round" />
+            <rect x="0" y="120" width="103" height="24" rx="6" />
+          </g>
+        </symbol>
+        <!-- the mascot: a body, and faces that swap in on top -->
+        <symbol id="rook-body" viewBox="0 0 103 144">
+          <path fill="currentColor" d="M12.5 0H21.5A5.5 5.5 0 0 1 27 5.5V14.5A4.5 4.5 0 0 0 31.5 19H37A4.5 4.5 0 0 0 41.5 14.5V5.5A5.5 5.5 0 0 1 47 0H56A5.5 5.5 0 0 1 61.5 5.5V14.5A4.5 4.5 0 0 0 66 19H71.5A4.5 4.5 0 0 0 76 14.5V5.5A5.5 5.5 0 0 1 81.5 0H90.5A5.5 5.5 0 0 1 96 5.5V33A5.5 5.5 0 0 1 90.5 38.5H12.5A5.5 5.5 0 0 1 7 33V5.5A5.5 5.5 0 0 1 12.5 0Z" />
+          <path fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round" d="M22.4 49.5H80.6L89.2 109.5H13.8Z" />
+          <rect fill="currentColor" x="0" y="120" width="103" height="24" rx="6" />
+        </symbol>
+        <symbol id="face-idle" viewBox="0 0 103 144">
+          <g class="eyes" fill="var(--rook-face)"><circle cx="34.3" cy="74.9" r="4.2" /><circle cx="68.8" cy="74.9" r="4.2" /></g>
+          <path fill="none" stroke="var(--rook-face)" stroke-width="3" stroke-linecap="round" d="M44.3 83.3Q51.6 88.6 59 83.3" />
+        </symbol>
+        <symbol id="face-happy" viewBox="0 0 103 144">
+          <path fill="none" stroke="var(--rook-face)" stroke-width="3.2" stroke-linecap="round" d="M29.6 77Q34.3 70.6 39 77M64.1 77Q68.8 70.6 73.5 77" />
+          <path fill="var(--rook-face)" d="M43.6 82.6Q51.6 84.6 59.6 82.6Q58.4 91.6 51.6 91.6Q44.8 91.6 43.6 82.6Z" />
+        </symbol>
+        <symbol id="face-wink" viewBox="0 0 103 144">
+          <circle fill="var(--rook-face)" cx="34.3" cy="74.9" r="4.2" />
+          <path fill="none" stroke="var(--rook-face)" stroke-width="3.2" stroke-linecap="round" d="M63.8 76.2Q68.8 71.4 73.8 76.2M43.6 83Q51.6 90 59.6 83" />
+        </symbol>
+        <symbol id="face-worry" viewBox="0 0 103 144">
+          <g fill="var(--rook-face)"><circle cx="34.3" cy="76" r="4.2" /><circle cx="68.8" cy="76" r="4.2" /></g>
+          <path fill="none" stroke="var(--rook-face)" stroke-width="2.8" stroke-linecap="round" d="M28.6 68.4L39.2 65.6M64 65.6L74.6 68.4M44.6 87.4Q48.1 84.4 51.6 87Q55.1 89.6 58.6 86.6" />
+        </symbol>
+        <symbol id="face-shock" viewBox="0 0 103 144">
+          <g fill="var(--rook-face)"><circle cx="34.3" cy="74" r="5.6" /><circle cx="68.8" cy="74" r="5.6" /><ellipse cx="51.6" cy="88.8" rx="3.8" ry="4.8" /></g>
+        </symbol>
+        <symbol id="face-sleep" viewBox="0 0 103 144">
+          <path fill="none" stroke="var(--rook-face)" stroke-width="3" stroke-linecap="round" d="M29.6 75.6Q34.3 79.8 39 75.6M64.1 75.6Q68.8 79.8 73.5 75.6" />
+          <circle fill="var(--rook-face)" cx="51.6" cy="87" r="2.6" />
+        </symbol>
+        <symbol id="rook" viewBox="0 0 103 144">
+          <path fill="currentColor" d="M12.5 0H21.5A5.5 5.5 0 0 1 27 5.5V14.5A4.5 4.5 0 0 0 31.5 19H37A4.5 4.5 0 0 0 41.5 14.5V5.5A5.5 5.5 0 0 1 47 0H56A5.5 5.5 0 0 1 61.5 5.5V14.5A4.5 4.5 0 0 0 66 19H71.5A4.5 4.5 0 0 0 76 14.5V5.5A5.5 5.5 0 0 1 81.5 0H90.5A5.5 5.5 0 0 1 96 5.5V33A5.5 5.5 0 0 1 90.5 38.5H12.5A5.5 5.5 0 0 1 7 33V5.5A5.5 5.5 0 0 1 12.5 0Z" />
+          <path fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round" d="M22.4 49.5H80.6L89.2 109.5H13.8Z" />
+          <rect fill="currentColor" x="0" y="120" width="103" height="24" rx="6" />
+          <circle fill="var(--rook-face)" cx="34.3" cy="74.9" r="4.2" />
+          <circle fill="var(--rook-face)" cx="68.8" cy="74.9" r="4.2" />
+          <path fill="none" stroke="var(--rook-face)" stroke-width="3" stroke-linecap="round" d="M44.3 83.3Q51.6 88.6 59 83.3" />
+        </symbol>
+      </defs>
+    </svg>
+  </body>
+</html>
