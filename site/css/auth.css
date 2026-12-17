@@ -1,4 +1,5 @@
-/* Sign-in and sign-up: a 448px column on the left (laid out like Vesta's), Rooky at work on the right.
+/* Sign-in and sign-up. The left pane copies Cluely's account page (544px wide, a 384px column,
+   Google and Apple first, then email), in Rooky's colors and font. The right pane shows Rooky at work.
    Loaded after site.css, which brings the font, the theme colors and the grade badges. */
 
 .auth {
@@ -6,209 +7,154 @@
 }
 
 .a-page {
+  --a-soft: color-mix(in srgb, var(--ink) 7%, var(--bg));
+  --a-soft-hover: color-mix(in srgb, var(--ink) 10%, var(--bg));
+  --a-muted: color-mix(in srgb, var(--ink) 55%, var(--bg));
+  --a-faint: color-mix(in srgb, var(--ink) 38%, var(--bg));
+  --a-label: color-mix(in srgb, var(--ink) 78%, var(--bg));
+  --a-ring: color-mix(in srgb, var(--ink) 12%, transparent);
+  --a-input: var(--card-2);
+  --a-error: #b4362b;
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(480px, 544px) 1fr;
   min-height: 100vh;
   min-height: 100svh;
-  overflow: hidden;
   background: var(--bg);
-  /* tints of the ink over the page, opaque so nothing shows through */
-  --a-field: color-mix(in srgb, var(--ink) 6%, var(--bg));
-  --a-field-hover: color-mix(in srgb, var(--ink) 8%, var(--bg));
-  --a-soft: color-mix(in srgb, var(--ink) 7%, var(--bg));
-  --a-soft-hover: color-mix(in srgb, var(--ink) 9.5%, var(--bg));
-  --a-muted: var(--ink-2);
-  --a-divider: var(--line);
-  --a-error: #b4362b;
 }
 
 [data-theme='dark'] .a-page {
+  --a-input: color-mix(in srgb, var(--ink) 6%, var(--bg));
+  --a-ring: color-mix(in srgb, var(--ink) 16%, transparent);
   --a-error: #f08a7e;
 }
 
 @media (prefers-color-scheme: dark) {
   [data-theme='system'] .a-page {
+    --a-input: color-mix(in srgb, var(--ink) 6%, var(--bg));
+    --a-ring: color-mix(in srgb, var(--ink) 16%, transparent);
     --a-error: #f08a7e;
   }
 }
 
+/* ---- the left pane ---- */
+.a-left {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg); /* the grain below blends with this */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 40px 112px;
+}
+
 /* the page grain, as on the home page */
-.a-page::before {
+.a-left::before {
   content: '';
   position: absolute;
   inset: 0;
+  z-index: -1;
   pointer-events: none;
   opacity: var(--grain);
   mix-blend-mode: var(--grain-blend);
   background-image: var(--noise);
 }
 
-.a-column {
-  position: relative;
-  z-index: 1;
-  width: min(448px, calc(100% - 48px));
-  margin-left: clamp(24px, 9.45vw, 136px);
-  padding: 48px 0 64px;
-}
-
-.a-top {
+.a-tools {
+  position: absolute;
+  top: 20px;
+  right: 20px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  min-height: 34px;
+  gap: 8px;
+}
+
+.a-col {
+  width: 100%;
+  max-width: 384px;
+}
+
+/* site.css centers every main > section on the home page; the steps here fill the column */
+.a-col > section {
+  width: auto;
+  margin: 0;
+}
+
+.a-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+}
+
+.a-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
 }
 
 .a-logo {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
   text-decoration: none;
-  font: 600 27px/1 var(--head);
-  letter-spacing: -0.04em;
+  font: 600 23px/1 var(--head);
+  letter-spacing: -0.03em;
   color: var(--ink);
 }
 
 .a-logo .rook {
-  width: 21px;
-  height: 29px;
+  width: 17px;
+  height: 23px;
 }
 
-.a-body {
-  margin-top: clamp(56px, 13vh, 118px);
+.a-titles {
+  display: grid;
+  gap: 10px;
 }
 
-.a-body h1 {
+.a-col h1 {
   max-width: none;
   margin: 0;
-  font-family: var(--head);
-  font-size: 30px;
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
+  font: 500 36px/1.1 var(--head);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  color: var(--ink);
 }
 
-.a-lead {
-  margin: 8px 0 0;
+.a-sub {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
   color: var(--a-muted);
-  font-size: 13px;
-  line-height: 1.5;
+  text-wrap: balance;
 }
 
-.a-lead strong {
+.a-sub a,
+.a-sub strong {
   color: var(--ink);
-  font-weight: 600;
-}
-
-.a-form {
-  display: grid;
-  gap: 24px;
-  margin-top: 32px;
-}
-
-.a-field {
-  display: grid;
-  gap: 8px;
-}
-
-.a-field label {
-  color: var(--ink);
-  font-size: 13px;
   font-weight: 500;
 }
 
-.a-field input {
+.a-sub a {
+  text-decoration: underline;
+  text-decoration-color: var(--a-faint);
+  text-underline-offset: 3px;
+}
+
+.a-sub a:hover {
+  text-decoration-color: currentColor;
+}
+
+.a-body {
   width: 100%;
-  height: 44px;
-  padding: 0 14px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: var(--a-field);
-  color: var(--ink);
-  font: 400 14px/1.4 var(--font);
-}
-
-.a-field input:hover {
-  background: var(--a-field-hover);
-}
-
-.a-field input:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 0;
-  background: var(--card-2);
-  border-color: var(--a-divider);
-}
-
-.a-primary,
-.a-secondary {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 48px;
-  border: 0;
-  border-radius: 999px;
-  font: 500 15px/1 var(--font);
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 160ms ease, filter 160ms ease;
-}
-
-.a-primary {
-  background: linear-gradient(180deg, #26395f 0%, #0e1726 100%);
-  color: #f5f0e7;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 0 6px 18px -8px rgba(14, 23, 38, 0.6);
-}
-
-/* on a dark page the button turns cream, like the home page's download button */
-[data-theme='dark'] .a-primary {
-  background: linear-gradient(180deg, #fbf8f1 0%, #e6dfcf 100%);
-  color: #0e1726;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 6px 18px -8px rgba(0, 0, 0, 0.5);
-}
-
-@media (prefers-color-scheme: dark) {
-  [data-theme='system'] .a-primary {
-    background: linear-gradient(180deg, #fbf8f1 0%, #e6dfcf 100%);
-    color: #0e1726;
-    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 6px 18px -8px rgba(0, 0, 0, 0.5);
-  }
-}
-
-.a-primary:hover {
-  filter: brightness(1.12);
-}
-
-.a-secondary {
-  background: var(--a-soft);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 400;
-}
-
-.a-secondary:hover {
-  background: var(--a-soft-hover);
-}
-
-.a-secondary svg {
-  width: 16px;
-  height: 16px;
-  flex: none;
-}
-
-.a-primary:focus-visible,
-.a-secondary:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.a-primary:disabled,
-.a-secondary:disabled {
-  opacity: 0.6;
-  cursor: progress;
-}
-
-.a-secondary:disabled[data-wait] {
-  cursor: default;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .a-social {
@@ -216,57 +162,344 @@
   gap: 12px;
 }
 
-.a-divider {
-  margin: 32px 0;
+/* Google and Apple: flat, light, full width */
+.a-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
   border: 0;
-  border-top: 1px solid var(--a-divider);
-}
-
-.a-switch {
-  margin: 32px 0 0;
-  color: var(--a-muted);
-  font-size: 13px;
-  text-align: center;
-}
-
-.a-switch a,
-.a-fine a,
-.a-link {
+  border-radius: 8px;
+  background: var(--a-soft);
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.a-switch a {
-  font-weight: 500;
-}
-
-.a-fine {
-  margin: 20px 0 0;
-  color: var(--a-muted);
-  font-size: 12px;
-  text-align: center;
-}
-
-.a-link {
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
+  font: 500 14px/20px var(--font);
+  text-decoration: none;
   cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.a-soft:hover {
+  background: var(--a-soft-hover);
+}
+
+.a-soft svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.a-or {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--a-faint);
+}
+
+.a-or::before,
+.a-or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.a-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.a-form label {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--a-label);
+}
+
+.a-input {
+  width: 100%;
+  height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--a-input);
+  color: var(--ink);
+  font: 400 16px/22px var(--font);
+  box-shadow: 0 0 0 1px var(--a-ring), 0 1px 2px rgb(14 23 38 / 6%);
+  transition: box-shadow 150ms ease;
+}
+
+.a-input::placeholder {
+  color: var(--a-faint);
+}
+
+.a-input:hover {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent), 0 1px 2px rgb(14 23 38 / 6%);
+}
+
+.a-input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--ink), 0 0 0 4px color-mix(in srgb, var(--ink) 12%, transparent);
 }
 
 .a-error {
-  margin: 0;
+  margin: 8px 0 0;
   color: var(--a-error);
   font-size: 13px;
+  line-height: 18px;
 }
 
 .a-error:empty {
   display: none;
 }
 
-/* language menu: the EN pill */
+/* Continue: navy, like the home page's download button */
+.a-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 44px;
+  margin-top: 32px;
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #2c426b 0%, #14213a 100%);
+  color: #f5f0e7;
+  font: 500 14px/20px var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16) inset, 0 4px 9px rgba(14, 23, 38, 0.18);
+  transition: filter 150ms ease;
+}
+
+.a-primary:hover {
+  filter: brightness(1.15);
+}
+
+/* on a dark page it turns cream, like the home page's download button there */
+[data-theme='dark'] .a-primary {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: linear-gradient(180deg, #fbf8f1 0%, #e6dfcf 100%);
+  color: #0e1726;
+  box-shadow: 0 4px 9px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] .a-primary {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: linear-gradient(180deg, #fbf8f1 0%, #e6dfcf 100%);
+    color: #0e1726;
+    box-shadow: 0 4px 9px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.a-primary:disabled,
+.a-soft:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.a-primary:focus-visible,
+.a-soft:focus-visible,
+.a-link:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.a-links {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--a-muted);
+}
+
+.a-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 13px/18px var(--font);
+  text-decoration: underline;
+  text-decoration-color: var(--a-faint);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.a-link:disabled {
+  color: var(--a-muted);
+  text-decoration: none;
+  cursor: default;
+}
+
+.a-status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--a-muted);
+  text-align: center;
+}
+
+/* the line at the bottom of the pane */
+.a-terms {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 48px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--a-faint);
+  text-align: center;
+}
+
+.a-terms a {
+  font-weight: 500;
+  color: var(--a-muted);
+  text-decoration: none;
+}
+
+.a-terms a:hover {
+  color: var(--ink);
+}
+
+/* steps: email, then the code, then done. `hidden` wins over the display of buttons and links. */
+.a-page [hidden] {
+  display: none !important;
+}
+
+.a-step-in {
+  animation: a-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes a-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* the six-digit code: one real input over six drawn boxes */
+.a-code {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.a-code input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  font-size: 16px; /* stops iOS zooming in */
+  cursor: text;
+}
+
+.a-code span {
+  display: grid;
+  place-items: center;
+  height: 52px;
+  border-radius: 6px;
+  background: var(--a-input);
+  box-shadow: 0 0 0 1px var(--a-ring), 0 1px 2px rgb(14 23 38 / 6%);
+  font: 500 22px/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.a-code input:focus-visible ~ span.now {
+  box-shadow: 0 0 0 1px var(--ink), 0 0 0 4px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+
+.a-code input:focus-visible ~ span.now:empty::after {
+  content: '';
+  width: 1.5px;
+  height: 22px;
+  background: var(--ink);
+  animation: blink 1s steps(1) infinite;
+}
+
+.a-code.bad span {
+  animation: a-shake 360ms ease;
+}
+
+@keyframes a-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+/* the done screen's rook */
+.a-badge {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: var(--a-soft);
+  color: var(--ink);
+}
+
+.a-badge .mascot {
+  width: 22px;
+}
+
+.a-badge svg:not(.mascot) {
+  width: 26px;
+  height: 26px;
+}
+
+/* ---- theme switch and language pill, top right of the pane ---- */
+.a-tools .theme {
+  display: inline-flex; /* the home page hides it on narrow screens; here there's room */
+  margin: 0;
+  height: 32px;
+  padding: 3px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--a-soft);
+}
+
+.a-tools .theme button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--a-muted);
+}
+
+.a-tools .theme button[aria-checked='true'] {
+  background: var(--card-2);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(14 23 38 / 12%);
+}
+
+[data-theme='dark'] .a-tools .theme button[aria-checked='true'] {
+  background: color-mix(in srgb, var(--ink) 16%, var(--bg));
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] .a-tools .theme button[aria-checked='true'] {
+    background: color-mix(in srgb, var(--ink) 16%, var(--bg));
+  }
+}
+
+.a-tools .theme button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
 .a-lang {
   position: relative;
 }
@@ -275,7 +508,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 34px;
+  height: 32px;
   padding: 0 12px 0 14px;
   border-radius: 999px;
   background: var(--a-soft);
@@ -302,7 +535,7 @@
   min-width: 160px;
   margin: 0;
   padding: 6px;
-  border: 1px solid var(--a-divider);
+  border: 1px solid var(--line);
   border-radius: 12px;
   background: var(--card-2);
   box-shadow: 0 12px 32px rgb(14 23 38 / 12%);
@@ -327,151 +560,45 @@
   height: 14px;
 }
 
-/* steps: the form, then the code, then done. `hidden` wins over the display of buttons and links. */
-.a-page [hidden] {
-  display: none !important;
-}
-
-.a-step-in {
-  animation: a-in 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-@keyframes a-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+@media (max-width: 1080px) {
+  .a-page {
+    grid-template-columns: 1fr;
   }
 }
 
-.a-stack {
-  display: grid;
-  gap: 14px;
-}
-
-.a-stack h1 {
-  margin-top: 4px;
-}
-
-.a-stack .a-lead {
-  margin-bottom: 14px;
-}
-
-.a-icon {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 16px;
-  background: var(--a-soft);
-  color: var(--ink);
-}
-
-.a-icon svg {
-  width: 28px;
-  height: 28px;
-}
-
-.a-icon .mascot {
-  width: 22px;
-}
-
-/* the six-digit code: one real input over six drawn boxes */
-.a-code {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 10px;
-  margin-bottom: 10px;
-}
-
-.a-code input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  border: 0;
-  font-size: 16px; /* stops iOS zooming in */
-  cursor: text;
-}
-
-.a-code span {
-  display: grid;
-  place-items: center;
-  height: 56px;
-  border: 1px solid transparent;
-  border-radius: 12px;
-  background: var(--a-field);
-  font: 500 22px/1 var(--font);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  transition: background 120ms ease;
-}
-
-.a-code input:hover ~ span {
-  background: var(--a-field-hover);
-}
-
-.a-code input:focus-visible ~ span.now {
-  outline: 2px solid var(--ink);
-  outline-offset: 0;
-  background: var(--card-2);
-  border-color: var(--a-divider);
-}
-
-.a-code input:focus-visible ~ span.now:empty::after {
-  content: '';
-  width: 1.5px;
-  height: 22px;
-  background: var(--ink);
-  animation: blink 1s steps(1) infinite;
-}
-
-.a-code.bad span {
-  animation: a-shake 360ms ease;
-}
-
-@keyframes a-shake {
-  25% {
-    transform: translateX(-4px);
+@media (max-width: 520px) {
+  .a-left {
+    justify-content: flex-start;
+    padding: 96px 20px 120px;
   }
-  75% {
-    transform: translateX(4px);
+  .a-col h1 {
+    font-size: 28px;
+  }
+  .a-terms {
+    left: 20px;
+    right: 20px;
+    bottom: 32px;
   }
 }
 
-@media (max-width: 640px) {
-  .a-column {
-    margin: 0 auto;
-    padding-top: 32px;
-  }
-  .a-body {
-    margin-top: 72px;
-  }
-}
 
 /* ---------------------------------------------------------------------------------------------
    The right side: Rooky watching a game, grading it, answering a question, then reviewing it.
    Everything inside .a-stage is sized in cqw, 1% of the stage's width.
    --------------------------------------------------------------------------------------------- */
 
+/* the right pane runs edge to edge, as on Cluely's page */
 .a-demo {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  bottom: 14px;
-  left: calc(clamp(24px, 9.45vw, 136px) + 448px + clamp(48px, 6vw, 112px));
+  position: relative;
   display: grid;
   place-items: center;
   overflow: hidden;
-  border-radius: 28px;
   color: #f2f2f4;
   background:
     radial-gradient(60% 50% at 18% 100%, rgba(44, 102, 170, 0.85), transparent 65%),
     radial-gradient(50% 45% at 95% 0%, rgba(76, 132, 214, 0.5), transparent 62%),
     radial-gradient(40% 35% at 85% 100%, rgba(27, 172, 166, 0.35), transparent 62%),
     linear-gradient(160deg, #1a2a46 0%, #0e1726 55%, #091120 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset;
   isolation: isolate;
 }
 
@@ -1073,57 +1200,7 @@
   }
 }
 
-/* site.css centers every main > section on the home page; the steps here fill the column */
-.a-body > section {
-  width: auto;
-  margin: 0;
-}
-
-/* the theme switch, next to the EN pill and shaped like it */
-.a-tools {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.a-tools .theme {
-  margin: 0;
-  height: 34px;
-  padding: 3px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--a-soft);
-}
-
-.a-tools .theme button {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  color: var(--a-muted);
-}
-
-.a-tools .theme button[aria-checked='true'] {
-  background: var(--card-2);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgb(14 23 38 / 12%);
-}
-
-.a-tools .theme button:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 1px;
-}
-
-[data-theme='dark'] .a-tools .theme button[aria-checked='true'] {
-  background: color-mix(in srgb, var(--ink) 16%, var(--bg));
-}
-
-@media (prefers-color-scheme: dark) {
-  [data-theme='system'] .a-tools .theme button[aria-checked='true'] {
-    background: color-mix(in srgb, var(--ink) 16%, var(--bg));
-  }
-}
-
-/* the home page hides its switch on narrow screens to make room in the nav; here there's room */
-.a-tools .theme {
-  display: inline-flex;
+/* the done screen has no field above its button */
+.a-body > .a-primary {
+  margin-top: 0;
 }

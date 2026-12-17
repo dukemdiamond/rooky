@@ -1,4 +1,5 @@
-/* Sign-in and sign-up: email, then a 6-digit code; or Google or Apple.
+/* Sign-in and sign-up: Google, Apple, or an email address and then a 6-digit code.
+   Both pages run the same flow; a code for a new address creates the account.
    The calls in `api` are placeholders until the auth Worker exists (docs/AUTH.md). They wait a
    moment and succeed, except the code 000000, which is refused so the error state can be seen. */
 
@@ -6,7 +7,7 @@ import { $, $$, wait, startTheme } from './kit.js'
 import { startDemo } from './auth-demo.js'
 
 const api = {
-  async sendCode(/* { email, name } */) {
+  async sendCode(/* email */) {
     await wait(700)
     return { error: null }
   },
@@ -40,23 +41,20 @@ function lock(on) {
   for (const b of $$('main button')) if (!b.hasAttribute('data-wait')) b.disabled = on
 }
 
-/* ---- step 1: name and email, or a provider ---- */
-const startForm = $('[data-step="start"] form')
+/* ---- step 1: a provider, or an email address ---- */
+const startForm = $('[data-email-form]')
 const startError = $('.a-error', startForm)
 const startButton = $('button[type="submit"]', startForm)
 let email = ''
 
 startForm.addEventListener('submit', async (e) => {
   e.preventDefault()
-  const data = new FormData(startForm)
-  const name = String(data.get('name') ?? '').trim()
-  const address = String(data.get('email') ?? '').trim()
+  const address = String(new FormData(startForm).get('email') ?? '').trim()
   startError.textContent = ''
-  if (page === 'sign-up' && !name) return fail('Enter your name.', '#name')
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) return fail('Enter your email address, like you@example.com.', '#email')
   lock(true)
   startButton.textContent = 'Sending code…'
-  const { error } = await api.sendCode({ email: address, name })
+  const { error } = await api.sendCode(address)
   lock(false)
   startButton.textContent = startButton.dataset.label
   if (error) return fail("We couldn't send a code just now. Try again in a minute.")
@@ -86,7 +84,7 @@ for (const b of $$('[data-provider]')) {
 }
 
 /* ---- step 2: the code ---- */
-const codeForm = $('.a-code-form')
+const codeForm = $('[data-code-form]')
 const codeBox = $('.a-code')
 const codeInput = $('input', codeBox)
 const cells = $$('span', codeBox)
@@ -163,7 +161,7 @@ function countdown() {
 resend.addEventListener('click', async () => {
   resend.disabled = true
   resend.textContent = 'Sending…'
-  const { error } = await api.sendCode({ email })
+  const { error } = await api.sendCode(email)
   status.hidden = false
   status.textContent = error ? "We couldn't send it just now. Try again in a minute." : 'Sent. It can take a minute to arrive.'
   countdown()
@@ -201,8 +199,8 @@ function done() {
     $('[data-done-title]').textContent = page === 'sign-up' ? 'Your account is ready' : "You're signed in"
     $('[data-done-lead]').textContent = 'Download Rooky, then sign in from Settings with the same email.'
     open.hidden = true
-    dl.className = 'a-primary'
   }
+  $('.a-terms').hidden = true
   go('done')
 }
 

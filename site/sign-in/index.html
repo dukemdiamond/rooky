@@ -16,13 +16,8 @@
   </head>
   <body class="auth" data-page="sign-in">
     <div class="a-page">
-      <div class="a-column">
-        <div class="a-top">
-          <a class="a-logo" href="/" aria-label="Rooky home">
-            <svg class="rook" viewBox="0 0 103 144" aria-hidden="true"><use href="#rook" /></svg>
-            <span>Rooky</span>
-          </a>
-          <div class="a-tools">
+      <div class="a-left">
+        <div class="a-tools">
           <div class="theme" role="radiogroup" aria-label="Theme">
             <button role="radio" data-set-theme="system" aria-label="Match system">
               <svg viewBox="0 0 16 16"><path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zm0 1.6v9.8a4.9 4.9 0 0 1 0-9.8z" /></svg>
@@ -46,35 +41,55 @@
               </li>
             </ul>
           </details>
-          </div>
         </div>
-        <main id="main" class="a-body">
-          <section data-step="start">
-            <h1>Sign in to your Rooky account</h1>
-            <p class="a-lead">Live analysis for every game you play.</p>
-            <form class="a-form" novalidate>
-              <div class="a-field">
-                <label for="email">Email Address</label>
-                <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required />
+
+        <main id="main" class="a-col">
+          <!-- 1. Google, Apple, or an email address -->
+          <section class="a-step" data-step="start">
+            <div class="a-intro">
+              <a class="a-logo" href="/" aria-label="Rooky home">
+                <svg class="rook" viewBox="0 0 103 144" aria-hidden="true"><use href="#rook" /></svg>
+                <span>Rooky</span>
+              </a>
+              <div class="a-titles">
+                <h1>Sign in to Rooky</h1>
+                <p class="a-sub">Or <a href="/sign-up/">create an account</a> if you don&apos;t have one</p>
               </div>
-              <p class="a-error" role="alert"></p>
-              <button type="submit" class="a-primary" data-label="Continue">Continue</button>
-            </form>
-            <hr class="a-divider" />
-            <div class="a-social">
-              <button type="button" class="a-secondary" data-provider="google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z" /><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z" /><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.8-6z" /><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z" /></svg><span>Continue with Google</span></button>
-              <button type="button" class="a-secondary" data-provider="apple"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45z" /></svg><span>Continue with Apple</span></button>
             </div>
-            <p class="a-switch">Don&apos;t have an account? <a href="/sign-up/">Sign up</a></p>
+            <div class="a-body">
+              <div class="a-social">
+                <button type="button" class="a-soft" data-provider="google">
+                  <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.8 6C12.3 13.6 17.7 9.5 24 9.5z" /><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 7.1-10 7.1-17.5z" /><path fill="#FBBC05" d="M10.4 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.3.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.8-6z" /><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6C6.6 42.6 14.6 48 24 48z" /></svg>
+                  <span>Continue with Google</span>
+                </button>
+                <button type="button" class="a-soft" data-provider="apple">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 1.43c0 1.14-.49 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.21-2.98.8-.94 2.14-1.64 3.25-1.68.03.13.05.28.05.43zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.55-6.55 1.45 0 2.68.95 3.6.95.87 0 2.22-1.01 3.9-1.01.61 0 2.89.06 4.37 2.19-.13.09-2.38 1.37-2.38 4.19 0 3.26 2.85 4.42 2.96 4.45z" /></svg>
+                  <span>Continue with Apple</span>
+                </button>
+              </div>
+              <div class="a-or">or</div>
+              <form class="a-form" data-email-form novalidate>
+                <label for="email">Email address</label>
+                <input class="a-input" id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" maxlength="200" required />
+                <p class="a-error" role="alert"></p>
+                <button type="submit" class="a-primary" data-label="Continue">Continue</button>
+              </form>
+            </div>
           </section>
-          <section data-step="code" hidden>
-            <div class="a-stack">
-              <span class="a-icon" aria-hidden="true">
+
+          <!-- 2. the 6-digit code from the email -->
+          <section class="a-step" data-step="code" hidden>
+            <div class="a-intro">
+              <span class="a-badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></svg>
               </span>
-              <h1>Check your email</h1>
-              <p class="a-lead">We sent a 6-digit code to <strong data-email></strong>. Enter it here to sign in.</p>
-              <form class="a-code-form" novalidate>
+              <div class="a-titles">
+                <h1>Check your email</h1>
+                <p class="a-sub">Enter the 6-digit code we sent to <strong data-email></strong></p>
+              </div>
+            </div>
+            <div class="a-body">
+              <form class="a-form" data-code-form novalidate>
                 <label class="a-code">
                   <input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" maxlength="6" aria-label="6-digit code" />
                   <span></span><span></span><span></span><span></span><span></span><span></span>
@@ -82,22 +97,34 @@
                 <p class="a-error" role="alert"></p>
                 <button type="submit" class="a-primary" data-label="Continue">Continue</button>
               </form>
-              <button type="button" class="a-secondary" data-resend disabled data-wait>Resend code in 30s</button>
-              <p class="a-fine" role="status" data-status hidden></p>
-              <p class="a-fine">Not in your inbox? Check spam, or <button type="button" class="a-link" data-back>use a different email</button>.</p>
+              <p class="a-links">
+                <button type="button" class="a-link" data-resend disabled data-wait>Resend code in 30s</button>
+                <span aria-hidden="true">·</span>
+                <button type="button" class="a-link" data-back>Use a different email</button>
+              </p>
+              <p class="a-status" role="status" data-status hidden></p>
             </div>
           </section>
-          <section data-step="done" hidden>
-            <div class="a-stack">
-              <span class="a-icon" aria-hidden="true"><svg class="mascot" viewBox="0 0 103 144"><use href="#rook-body" /><use class="face" href="#face-happy" /></svg></span>
-              <h1 data-done-title>You're signed in</h1>
-              <p class="a-lead" data-done-lead>Go back to Rooky. You can close this tab.</p>
+
+          <!-- 3. signed in -->
+          <section class="a-step" data-step="done" hidden>
+            <div class="a-intro">
+              <span class="a-badge" aria-hidden="true"><svg class="mascot" viewBox="0 0 103 144"><use href="#rook-body" /><use class="face" href="#face-happy" /></svg></span>
+              <div class="a-titles">
+                <h1 data-done-title>You're signed in</h1>
+                <p class="a-sub" data-done-lead>Go back to Rooky. You can close this tab.</p>
+              </div>
+            </div>
+            <div class="a-body">
               <a class="a-primary" href="rooky://open" data-open-app>Open Rooky</a>
-              <a class="a-secondary" data-dl href="https://github.com/dukemdiamond/rooky/releases/latest/download/Rooky-arm64.dmg">Download Rooky for Mac</a>
+              <a class="a-primary" data-dl href="https://github.com/dukemdiamond/rooky/releases/latest/download/Rooky-arm64.dmg">Download Rooky for Mac</a>
             </div>
           </section>
         </main>
+
+        <p class="a-terms">By continuing, you agree to our <a href="/terms/">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>.</p>
       </div>
+
       <aside class="a-demo" aria-label="Rooky grading the end of Nakamura vs Carlsen, answering why 34...Kg8 lost, then showing the game review."></aside>
     </div>
 
@@ -165,7 +192,6 @@
         </symbol>
       </defs>
     </svg>
-
 
     <script type="module" src="/js/auth.js"></script>
   </body>
